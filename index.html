@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Miłosz — Bio</title>
+  <meta name="description" content="Miłosz — młody technik. Tworzę serwery Discord od zera i pomagam z custom Windows (AtlasOS, VainOS itd.)." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#9aa4b2;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;display:flex;align-items:center;justify-content:center;margin:0;background:linear-gradient(180deg,#071025 0%, #07172f 100%);color:#e6eef8}
+    .container{width:100%;max-width:520px;padding:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .avatar{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#2dd4bf);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:white;margin-right:16px}
+    .header{display:flex;align-items:center}
+    h1{margin:0;font-size:20px}
+    .sub{color:var(--muted);font-size:13px;margin-top:4px}
+    .bio{margin:18px 0 12px;color:#cfe7ff}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+    .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+    a.button{
+      position: relative;
+      overflow: hidden;
+    }
+    a.button::before{
+      content:"";
+      position:absolute;
+      top:0;left:-100%;
+      width:100%;height:100%;
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.18),rgba(255,255,255,0));
+      transition: .4s;
+    }
+    a.button:hover::before{
+      left:100%;
+    }
+
+    a.button{display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:#061025;background:linear-gradient(90deg,var(--accent),#2dd4bf);box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+    a.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#d7e9ff;font-weight:600;padding:12px 14px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    .row{display:flex;gap:8px}
+    @media (max-width:540px){.header{gap:12px}.avatar{width:72px;height:72px;font-size:24px}}
+    body {perspective: 1200px;}
+    .card {transition: transform .2s ease;}
+    .card:hover {transform: rotateX(6deg) rotateY(-6deg) scale(1.02);} 
+    .bg-anim {position: fixed; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(124,58,237,0.25), transparent), radial-gradient(circle at 80% 80%, rgba(45,212,191,0.2), transparent); filter: blur(110px); animation: float 10s ease-in-out infinite alternate;} 
+    @keyframes float {0% {transform: translateY(-20px);}100% {transform: translateY(20px);} }
+  /* --- ANIMACJE TŁA --- */
+    body {perspective: 1400px; overflow-x: hidden;}
+    .bg-anim {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124,58,237,0.18), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(45,212,191,0.15), transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(56,189,248,0.12), transparent 60%);
+      filter: blur(140px);
+      animation: float 14s ease-in-out infinite alternate;
+      z-index: -3;
+    }
+    @keyframes float {
+      0% { transform: translate(-40px, -30px) scale(1.1); }
+      100% { transform: translate(40px, 30px) scale(1.2); }
+    }
+
+    /* --- PARALLAX ZA MYSZKĄ --- */
+    .parallax-layer {
+      position: fixed;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: cover;
+      pointer-events: none;
+      opacity: 0.23;
+      z-index: -2;
+      transition: transform 0.15s ease-out;
+    }
+    .layer1 {
+      background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=80');
+      mix-blend-mode: screen;
+    }
+    .layer2 {
+      background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=80');
+      opacity: 0.18;
+      mix-blend-mode: overlay;
+    }
+
+    /* --- ANIMACJE WEJŚCIA ELEMENTÓW --- */
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp .8s ease forwards; }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- IKONY --- */
+    .icon { width: 20px; height: 20px; filter: brightness(1.3); }
+
+    /* --- TILT 3D KARTY --- */
+    .card {
+      transition: transform .25s ease, box-shadow .25s ease;
+      transform-style: preserve-3d;
+    }
+
+    </style>
+</head>
+<body>
+  <div class="bg-anim"></div>
+  <div class="parallax-layer layer1"></div>
+  <div class="parallax-layer layer2"></div>
+  <div class="bg-anim"></div>
+  <div class="container">
+    <div class="card fade-in">
+      <div class="header">
+        <div>
+          <h1>Miłosz — młody technik</h1>
+          <div class="sub">14 lat • Tworzę serwery Discord • Pomagam przy custom windows</div>
+        </div>
+      </div>
+
+      <p class="bio">Cześć — jestem <strong>Miłosz</strong>. Zajmuję się tworzeniem serwerów Discord od podstaw: konfiguruję kategorie, kanały, role oraz integruję i konfiguruję boty. 
+        Pomagam też z instalacją i przygotowaniem custom Windows (np. AtlasOS, VainOS) — od pobrania, przez przygotowanie nośnika, aż po format i ustawienia po instalacji.</p>
+
+      <div class="chips">
+        <div class="chip">Tworzenie serwerów Discord</div>
+        <div class="chip">Konfiguracja botów</div>
+        <div class="chip">Role & uprawnienia</div>
+        <div class="chip">Custom Windows (AtlasOS, VainOS)</div>
+        <div class="chip">Pomoc przy formacie</div>
+          <div class="chip">Szybka i skuteczna pomoc</div>
+      </div>
+
+      <div class="btns">
+        <a class="button"><img class='icon' src='https://cdn-icons-png.flaticon.com/512/3670/3670157.png' </a>💬 Napisz na Discord: verminx (DM)</a>
+
+        <a class="button"><img class='icon' src'img musze wstawic'> 📧 Kontakt mailowy pixeelbotkontakt@gmail.com</a>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between">
+        <div class="small">Contact Langue: • PL / ENG</div>
+        <div class="small">Prefer Contact: Discord</div>
+      </div>
+
+      <footer>
+        <div>© Miłosz — młody technik · Masz pytanie? Wybierz metodę kontaktu ze mną i napisz do mnie.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // document.getElementById('discordBtn').href = 'https://discord.com/users/1206101911153938443';
+    // document.getElementById('orderBtn').href = 'https://forms.gle/....';
+    // document.getElementById('downloadsBtn').href = '/pobrane';
+
+    // Drobne UX: otwórz linki w nowej karcie jeśli to zewnętrzne
+    document.querySelectorAll('a').forEach(a=>{
+      if(a.href && a.href.startsWith('http')) a.target = '_blank';
+    });
+  </script>
+<script>
+// Parallax efekt — podąża za myszką
+const layers = document.querySelectorAll('.parallax-layer');
+window.addEventListener('mousemove', e => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 30;
+  const y = (e.clientY / window.innerHeight - 0.5) * 30;
+  layers.forEach((layer, i) => {
+    const depth = (i + 1) * 10;
+    layer.style.transform = `translate(${x / depth}px, ${y / depth}px)`;
+  });
+});
+
+// Tilt 3D karty
+const card = document.querySelector('.card');
+card.addEventListener('mousemove', e => {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+  const rotateX = (y - centerY) / 20;
+  const rotateY = (centerX - x) / 20;
+  card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+});
+card.addEventListener('mouseleave', () => {
+  card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+});
+</script>
+</body>
+</html>
